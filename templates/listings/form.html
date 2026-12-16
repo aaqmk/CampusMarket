@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ page_title }} — CampusMarket{% endblock %}
+{% block content %}<div class="row justify-content-center"><div class="col-lg-8"><div class="card shadow-sm"><div class="card-body p-4"><h1 class="h3 mb-4">{{ page_title }}</h1>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+{% for field in form %}<div class="mb-3"><label class="form-label">{{ field.label }}</label>{{ field }}{% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}</div>{% endfor %}
+<div class="mb-3"><label class="form-label">Фотографии</label><input class="form-control" type="file" name="images" accept="image/*" multiple><div class="form-text">До пяти изображений за одно сохранение.</div></div>
+<button class="btn btn-primary">Сохранить</button> <a href="{% url 'listings:list' %}" class="btn btn-outline-secondary">Отмена</a></form>
+</div></div></div></div>
+<style>input:not([type=file]),select,textarea{display:block;width:100%;padding:.5rem .75rem;border:1px solid #ced4da;border-radius:.375rem}</style>{% endblock %}

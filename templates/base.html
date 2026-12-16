@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}CampusMarket{% endblock %}</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root{--cm-ink:#202b36;--cm-muted:#6b7785;--cm-accent:#315b72;--cm-line:#e5e9ed}
+body{background:#f7f8f9;color:var(--cm-ink)}.navbar{background:#243b4a}.navbar-brand{letter-spacing:.2px}.btn-primary{background:var(--cm-accent);border-color:var(--cm-accent)}.btn-outline-primary{color:var(--cm-accent);border-color:var(--cm-accent)}.btn-outline-primary:hover{background:var(--cm-accent);border-color:var(--cm-accent)}
+.card{border:1px solid var(--cm-line);box-shadow:0 2px 9px rgba(24,39,52,.035)}.card-img-top{object-fit:cover}.text-muted,.text-secondary{color:var(--cm-muted)!important}input:not([type=file]):not([type=checkbox]),select,textarea{display:block;width:100%;padding:.55rem .75rem;border:1px solid #d5dce1;border-radius:.4rem;background:#fff;color:var(--cm-ink)}input[type=file]{display:block;width:100%;padding:.45rem;border:1px solid #d5dce1;border-radius:.4rem;background:#fff}input[type=checkbox]{width:auto}.form-control:focus,.form-select:focus,input:focus,select:focus,textarea:focus{border-color:#8aa5b5;box-shadow:0 0 0 .2rem rgba(49,91,114,.12);outline:0}.nav-link{font-size:.94rem}.footer{border-top:1px solid var(--cm-line)}
+</style></head><body>
+<nav class="navbar navbar-expand-lg navbar-dark"><div class="container">
+<a class="navbar-brand fw-semibold" href="{% url 'listings:list' %}">CampusMarket</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="mainNav"><div class="navbar-nav me-auto">
+<a class="nav-link" href="{% url 'listings:list' %}">Каталог</a><a class="nav-link" href="{% url 'catalog:categories' %}">Категории</a>
+{% if user.is_authenticated %}<a class="nav-link" href="{% url 'listings:my_listings' %}">Мои объявления</a><a class="nav-link" href="{% url 'community:favorites' %}">Избранное</a><a class="nav-link" href="{% url 'community:chats' %}">Сообщения</a><a class="nav-link" href="{% url 'community:deals' %}">Сделки</a>{% endif %}
+</div><div class="d-flex flex-wrap gap-2 align-items-center">
+{% if user.is_authenticated %}<a class="nav-link text-white-50" href="{% url 'community:notifications' %}">Уведомления</a><a class="nav-link text-white-50" href="{% url 'community:profile' %}">{{ user.first_name|default:user.email }}</a>
+<a class="btn btn-sm btn-outline-light" href="{% url 'listings:create' %}">＋ Объявление</a><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn btn-sm btn-light">Выйти</button></form>
+{% else %}<a class="btn btn-sm btn-outline-light" href="{% url 'accounts:login' %}">Войти</a><a class="btn btn-sm btn-light" href="{% url 'accounts:register' %}">Регистрация</a>{% endif %}
+</div></div></div></nav>
+<main class="container py-4">{% for message in messages %}<div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show" role="alert">{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>{% endfor %}{% block content %}{% endblock %}</main>
+<footer class="footer container text-center text-secondary py-4 mt-4"><small>CampusMarket · Студенческая площадка · Цены в рублях</small></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script></body></html>

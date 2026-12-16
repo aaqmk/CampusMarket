@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Категории — CampusMarket{% endblock %}
+{% block content %}<h1 class="h2 mb-4">Категории товаров</h1><div class="row g-3">
+{% for category in categories %}<div class="col-sm-6 col-lg-4"><div class="card h-100"><div class="card-body"><h2 class="h5">{{ category.name }}</h2><p class="text-secondary">{{ category.description|default:" " }}</p><a href="{% url 'listings:list' %}?category={{ category.id }}" class="btn btn-outline-primary btn-sm">Смотреть товары</a>
+{% if category.children.all|length %}<ul class="mt-3">{% for child in category.children.all %}<li><a href="{% url 'listings:list' %}?category={{ child.id }}">{{ child.name }}</a></li>{% endfor %}</ul>{% endif %}</div></div></div>{% empty %}<p>Категории пока не добавлены. Создайте их в административной панели.</p>{% endfor %}</div>{% endblock %}
